@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bright Spare Parts - Login</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+      }
+
+      .auth-container {
+        background: white;
+        width: 400px;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .auth-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .auth-tabs {
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        background: #eee;
+      }
+
+      .tab-btn.active {
+        background: black;
+        color: white;
+      }
+
+      .auth-form {
+        display: none;
+      }
+
+      .auth-form.active {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .password-toggle {
+        display: flex;
+      }
+
+      .toggle-password {
+        margin-left: 5px;
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background: black;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background: #333;
+      }
+
+      #messageArea {
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-title">Bright Spare Parts</div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('signin')">
+          Sign In
+        </button>
+        <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="messageArea"></div>
+
+      <!-- Sign In -->
+      <form
+        class="auth-form active"
+        id="signinForm"
+        onsubmit="handleSignIn(event)"
+      >
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signin-email" required />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="password-toggle">
+            <input type="password" id="signin-password" required />
+            <button type="button" onclick="togglePassword('signin-password')">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <!-- Sign Up -->
+      <form class="auth-form" id="signupForm" onsubmit="handleSignUp(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" required />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" required />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="password-toggle">
+            <input
+              type="password"
+              id="signup-password"
+              minlength="6"
+              required
+            />
+            <button type="button" onclick="togglePassword('signup-password')">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+
+          <div class="password-toggle">
+            <input
+              type="password"
+              id="signup-confirm-password"
+              minlength="6"
+              required
+            />
+            <button
+              type="button"
+              onclick="togglePassword('signup-confirm-password')"
+            >
+              👁
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <!-- Your Script -->
+    <script src="script.js"></script>
+    <script>
+      async function handleSignIn(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("signin-email").value;
+        const password = document.getElementById("signin-password").value;
+
+        const { data, error } = await client.auth.signInWithPassword({
+          email: email,
+          password: password,
+        });
+
+        if (error) {
+          showMessage(error.message);
+        } else {
+          showMessage("Login successful!", "green");
+
+          // redirect to motorparts page
+          window.location.href = "motor.html";
+        }
+      }
+    </script>
+  </body>
+</html>

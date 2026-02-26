@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <title>BrightSpare Parts - Motor Parts Store</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">Bright SparePARTS</div>
+
+      <div class="search-cart">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search parts..."
+          onkeyup="applyFilters()"
+        />
+
+        <div class="cart-icon" onclick="toggleCart()">🛒</div>
+        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Premium Motor Parts</h1>
+        <p>High performance parts for every vehicle</p>
+
+        <button onclick="scrollToProducts()">Shop Now</button>
+      </div>
+    </section>
+
+    <section class="brands">
+      <h2>Shop by Brand</h2>
+
+      <div class="brands-list">
+        <button onclick="getNameBrand('Toyota')">Toyota</button>
+        <button onclick="getNameBrand('Honda')">Honda</button>
+        <button onclick="getNameBrand('Mercedes')">Mercedes</button>
+        <button onclick="getNameBrand('BMW')">BMW</button>
+
+        <button onclick="resetBrandFilter()">Reset</button>
+      </div>
+    </section>
+
+    <section class="filter-bar" id="productSection">
+      <select id="brandFilter" onchange="applyFilter()">
+        <option value="">All Brands</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Honda">Honda</option>
+        <option value="BMW">BMW</option>
+        <option value="Mercedes">Mercedes</option>
+      </select>
+
+      <div class="filter-group">
+        <label class="filter-label">Price Range:</label>
+        <div class="price-filters">
+          <label class="filter-checkbox">
+            <input
+              type="checkbox"
+              value="0-50"
+              class="price-checkbox"
+              onchange="applyFilters()"
+            />
+            <span>Under $50</span>
+          </label>
+          <label class="filter-checkbox">
+            <input
+              type="checkbox"
+              value="50-100"
+              class="price-checkbox"
+              onchange="applyFilters()"
+            />
+            <span>$50 - $100</span>
+          </label>
+          <label class="filter-checkbox">
+            <input
+              type="checkbox"
+              value="100-200"
+              class="price-checkbox"
+              onchange="applyFilters()"
+            />
+            <span>$100 - $200</span>
+          </label>
+          <label class="filter-checkbox">
+            <input
+              type="checkbox"
+              value="200-999999"
+              class="price-checkbox"
+              onchange="applyFilters()"
+            />
+            <span>Over $200</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="motorparts"></section>
+
+    <div class="cart-panel" id="cartPanel">
+      <h3>Your Cart</h3>
+
+      <div id="cartItems"></div>
+
+      <p>Total: $<span id="cartTotal">0</span></p>
+
+      <button class="checkout-btn">Checkout</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <script src="script.js"></script>
+
+    <script>
+      function scrollToProducts() {
+        document
+          .getElementById("productSection")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>

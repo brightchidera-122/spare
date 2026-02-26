@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="nav-container">
+        <a href="#" class="logo">MOTORPARTS STORE</a>
+
+        <!-- Animated Navigation -->
+        <nav class="animated-nav">
+          <ul>
+            <li><a href="#featured" class="nav-link">BRANDS</a></li>
+            <li>
+              <a href="#products" class="nav-link">CAR Products AND YEARS</a>
+            </li>
+            <li><a href="#about" class="nav-link">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="right-section">
+          <div class="user-info">
+            <span class="user-email" id="userEmail">Loading...</span>
+            <button class="btn-logout" onclick="handleLogout()">
+              Sign Out
+            </button>
+          </div>
+          <button class="cart-btn" onclick="toggleCart()">
+            Cart
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="featured">
+      <h1>WEL TO MOTORPARTS STORE</h1>
+      <p>WE RENDER QUALITY CAR PARTS FOR YOU</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Products Section -->
+      <section class="products-section" id="products">
+        <h2>Featured Products</h2>
+        <div id="loadingProducts" class="loading">Loading products...</div>
+        <div
+          class="products-grid"
+          id="productsGrid"
+          style="display: none"
+        ></div>
+      </section>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Your Cart</h2>
+          <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal" style="display: none">
+          <h3>Total:</h3>
+          <div class="total-price" id="totalPrice">$0.00</div>
+        </div>
+        <button
+          class="checkout-btn"
+          id="checkoutBtn"
+          onclick="handleCheckout()"
+          style="display: none"
+        >
+          Proceed to Checkout 🎉
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

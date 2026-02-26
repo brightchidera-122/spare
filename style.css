@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: green;
+  color: white;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: black;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e10600;
+}
+
+.search-cart {
+  display: flex;
+  gap: 15px;
+}
+
+.search-cart input {
+  padding: 8px;
+}
+
+.cart-icon {
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.hero {
+  background: url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c")
+    center/cover;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 40px;
+}
+
+.hero button {
+  padding: 10px 20px;
+  background: #e10600;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.brands {
+  padding: 40px;
+  text-align: center;
+}
+
+.brands-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.brands-list button {
+  padding: 10px 30px;
+  background: red;
+  cursor: pointer;
+  border: red;
+  border-radius: 5px;
+  color: aqua;
+}
+
+.brand-list div:hover {
+  background: #e10600;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+  padding: 20px 40px;
+  cursor: pointer;
+  color: #e10600;
+}
+.filter-bar select {
+  font-size: 20px;
+  color: red;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px 40px;
+}
+.motorparts h3 {
+  font-size: 25px;
+  color: rgba(255, 0, 0, 0.635);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+.motorparts P {
+  font-size: 20px;
+  color: bisque;
+}
+
+.products {
+  background: green;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.products img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.products button {
+  background: #e10600;
+  border: none;
+  padding: 8px;
+  margin-top: 10px;
+  color: white;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.cart-panel {
+  position: fixed;
+  right: -350px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: #1a1a1a;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.cart-panel.active {
+  right: 0;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 10px;
+  background: #e10600;
+  border: none;
+  color: white;
+  margin-top: 10px;
+}

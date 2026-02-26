@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel - Bright Spare Parts</title>
+
+    <link rel="stylesheet" href="Admin.css" />
+  </head>
+
+  <body>
+    <div class="header">
+      <h2>Admin Panel</h2>
+    </div>
+
+    <div class="container">
+      <h3>Add New Motor Part</h3>
+
+      <form onsubmit="addProduct(event)">
+        <label>Product Name</label>
+        <input type="text" id="name" required />
+
+        <label>Brand</label>
+        <input type="text" id="brand" required />
+
+        <label>Price</label>
+        <input type="number" id="price" required />
+
+        <label>Image URL</label>
+        <input type="file" id="image" required />
+
+        <label>Description</label>
+        <textarea id="description"></textarea>
+
+        <button type="submit">Add Product</button>
+      </form>
+
+      <p id="message"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="script.js"></script>
+    <script src="Admin.js"></script>
+  </body>
+</html>
