@@ -295,6 +295,43 @@ async function checkUserSession() {
 // run when page loads
 checkUserSession();
 
+async function loadAdminProducts() {
+  const { data, error } = await client.from("motorparts").select("*");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+  renderAdminProducts(data);
+}
+
+loadAdminProducts();
+
+function renderAdminProducts(products) {
+  const container = document.getElementById("admin-products");
+  container.innerHTML = "";
+
+  products.forEach((product) => {
+    container.innerHTML += `
+      <div class="product-card">
+        <div class="product-card-img">
+          ${
+            product.image_url
+              ? `<img src="${product.image_url}" alt="${product.name}" />`
+              : `<span style="font-size:2.5rem">${product.icon || ""}</span>`
+          }
+        </div>
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <p class="price">$${Number(product.price).toFixed(2)}</p>
+        <div class="product-actions">
+          <button class="btn-delete" onclick="deleteProduct('${product.id}')">Delete</button>
+          <button class="btn-update" onclick="updateProduct('${product.id}')">Edit</button>
+        </div>
+      </div>`;
+  });
+}
+
 // ADD PRODUCT FUNCTION
 async function addProduct(event) {
   event.preventDefault();
@@ -302,15 +339,31 @@ async function addProduct(event) {
   const name = document.getElementById("name").value;
   const brand = document.getElementById("brand").value;
   const price = document.getElementById("price").value;
-  const image = document.getElementById("image").value;
+  const imageFile = document.getElementById("image").files[0];
   const description = document.getElementById("description").value;
 
+  if (!name || !description || !brand || !price || !imageFile) {
+    alert("please fill all fields");
+    return;
+  }
+
+  const fileName = `${Date.now()}-${imageFile.name}`;
+  const { error: uploadError } = await client.storage
+    .from("PRODUCT-IMAGES")
+    .upload(fileName, imageFile);
+
+  if (uploadError) {
+    alert(uploadError.message);
+    return;
+  }
+  const { data } = client.storage.from("PRODUCT-IMAGES").getPublicUrl(fileName);
+  const image_url = data.publicUrl;
   const { error } = await client.from("motorparts").insert([
     {
       name: name,
       brand: brand,
       price: price,
-      image: image,
+      image_url,
       description: description,
     },
   ]);
@@ -324,5 +377,35 @@ async function addProduct(event) {
 
     document.querySelector("form").reset();
   }
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Delete this product?")) return;
+  const { error } = await client.from("motorparts").delete().eq("id", id);
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  loadAdminProducts();
+}
+
+async function updateProduct(id) {
+  const name = prompt("New name:");
+  if (!name) return;
+  const description = prompt("New description:");
+  if (!description) return;
+  const price = prompt("New price:");
+  if (!price) return;
+
+  const { error } = await client
+    .from("motorparts")
+    .update({ name, description, price })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  loadAdminProducts();
 }
 checkUserSession();
